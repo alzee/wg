@@ -15,9 +15,10 @@ curl -L https://wg.alz.ee/$server.conf > $conf
 
 iface=$(ip r show default | awk '{print $5}')
 
-sed -i s/IFNAME/$iface/ $conf
-sed -i s/SERVER_PRIVATEKEY/$key/ $conf
-sed -i s/LISTENPORT/$port/ $conf
+sed -i "s/IFNAME/$iface/" $conf
+# / may appear in keys, use : as delimiter
+sed -i "s:SERVER_PRIVATEKEY:$key:" $conf
+sed -i "s/LISTENPORT/$port/" $conf
 
 mv $conf /etc/wireguard/
 
