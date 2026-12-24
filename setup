@@ -9,6 +9,7 @@ apt install wireguard -y
 key=${PRIVATEKEY:-private_key_not_given}
 server=${SERVER:-server}
 conf=wg-server.conf
+port=${LISTENPORT:-51820}
 
 curl -L https://wg.alz.ee/$server.conf > $conf
 
@@ -16,6 +17,7 @@ iface=$(ip r show default | awk '{print $5}')
 
 sed -i s/IFNAME/$iface/ $conf
 sed -i s/SERVER_PRIVATEKEY/$key/ $conf
+sed -i s/LISTENPORT/$port/ $conf
 
 mv $conf /etc/wireguard/
 
