@@ -2,8 +2,8 @@
 #
 # vim:ft=sh
 
-apt update
-apt install wireguard -y
+sudo apt update
+sudo apt install wireguard -y
 
 # env PRIVATEKEY
 key=${PRIVATEKEY:-private_key_not_given}
@@ -20,9 +20,9 @@ sed -i "s/IFNAME/$iface/" $conf
 sed -i "s:SERVER_PRIVATEKEY:$key:" $conf
 sed -i "s/LISTENPORT/$port/" $conf
 
-mv $conf /etc/wireguard/
+sudo mv $conf /etc/wireguard/
 
-systemctl enable --now wg-quick@${conf%.conf}
+sudo systemctl enable --now wg-quick@${conf%.conf}
 
 # dante
 sudo apt install -y dante-server
